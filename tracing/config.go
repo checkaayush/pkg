@@ -5,7 +5,7 @@ type Config struct {
 	ServiceName    string      `toml:"service_name" validate:"required" json:"service_name"`
 	ServiceVersion string      `toml:"service_version,omitempty" validate:"isdefault" json:"service_version"` // must not be in config
 	Environment    string      `toml:"environment" validate:"required" json:"environment"`
-	Provider       string      `toml:"provider" validate:"oneof=otlp noop" json:"provider"`
+	Provider       string      `toml:"provider" validate:"oneof=otlp noop jaeger" json:"provider"`
 	OTLP           *OTLPConfig `toml:"otlp" json:"otlp"` // OTLP = OpenTelemetry Protocol
 }
 
